@@ -1,6 +1,6 @@
-# Expense Tracker
+# Tkinter_Expense_Tracker
 
-A Tkinter desktop app for logging expenses, filtering by category, and exporting to CSV. Data is stored in SQLite at `~/.expense_tracker/expenses.db`.
+A desktop expense tracker built with Python and Tkinter. Add expenses with validated amounts and dates, filter by category, delete entries, and export everything to CSV. Money is stored as integer cents in SQLite, and the core logic is covered by pytest. CI runs ruff and pytest on every push. Data is stored in SQLite at `~/.expense_tracker/expenses.db`.
 
 ## Setup
 

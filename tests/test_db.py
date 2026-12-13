@@ -40,9 +40,8 @@ def test_delete_reports_whether_a_row_was_removed() -> None:
 
 
 def test_database_rejects_non_positive_amounts() -> None:
-    with ExpenseRepository(":memory:") as repo:
-        with pytest.raises(sqlite3.IntegrityError):
-            repo.add(date(2026, 1, 1), 0, "Food")
+    with ExpenseRepository(":memory:") as repo, pytest.raises(sqlite3.IntegrityError):
+        repo.add(date(2026, 1, 1), 0, "Food")
 
 
 def test_data_persists_across_connections(tmp_path) -> None:

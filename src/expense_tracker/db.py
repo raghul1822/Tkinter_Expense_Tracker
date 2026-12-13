@@ -3,6 +3,7 @@ from __future__ import annotations
 import sqlite3
 from datetime import date
 from pathlib import Path
+from typing import Self
 
 from .models import Expense
 
@@ -26,7 +27,7 @@ class ExpenseRepository:
         self._conn.row_factory = sqlite3.Row
         self._conn.executescript(SCHEMA)
 
-    def __enter__(self) -> ExpenseRepository:
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, *exc_info: object) -> None:
